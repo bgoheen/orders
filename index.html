@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Appraisal Orders</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <!-- PWA: manifest + iOS home-screen support -->
@@ -66,11 +66,6 @@
         .map-fullscreen #map { height: calc(100vh - 56px) !important; }
         .map-fullscreen .map-header { position: sticky; top: 0; background: white; z-index: 10; padding: 8px 16px; border-bottom: 1px solid #e5e7eb; height: 56px; display: flex; align-items: center; justify-content: space-between; }
         .cons-type-badge { display: inline-flex; align-items: center; font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: #F3F4F6; color: #374151; text-transform: uppercase; letter-spacing: 0.04em; }
-        /* On small screens, anchor modals near the top instead of centering — iOS Safari's
-           dynamic URL bar eats into the viewport and centering pushes the modal top off-screen */
-        @media (max-width: 767px) {
-            .modal-overlay { align-items: flex-start !important; padding-top: max(16px, env(safe-area-inset-top)) !important; }
-        }
         /* ---- modal elevation: lift the panel off the page so its dark header
                doesn't read as a continuation of the app's dark nav bar ---- */
         .modal-overlay {
@@ -145,14 +140,111 @@
         .ribbon-label { font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:#9CA3AF; margin:0 0 3px; }
         .ribbon-val { margin:0; font-size:20px; font-weight:650; letter-spacing:-0.01em; color:#111827; white-space:nowrap; }
         .ribbon-sub { font-size:17px; font-weight:500; color:#6B7280; }
-        @media (max-width:767px) { .ribbon-val { font-size:16px; } .ribbon-sub { font-size:14px; } }
         .form-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 16px; }
         .form-grid .col-span-2 { grid-column:span 2; }
-        @media (max-width:767px) { .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .form-grid .col-span-2 { grid-column:span 2; } }
         .fl { display:block; font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:#9CA3AF; margin-bottom:5px; }
         .fi { width:100%; padding:9px 11px; font-size:14px; color:#111827; border:1px solid #E1E4E8; border-radius:8px; background:#fff; transition:border-color .15s, box-shadow .15s; }
         .fi:focus { outline:none; border-color:#111827; box-shadow:0 0 0 3px rgba(17,24,39,0.08); }
         .fi::placeholder { color:#C4C8CE; }
+        /* ============================================================
+           PHONE LAYOUT. Everything here sits under .m-on, which render()
+           puts on <html> below 768px, so none of it reaches the desktop.
+           ============================================================ */
+        .m-on { --m-dark:#151B27; --m-ink:#111827; --m-mut:#5F6673; --m-line:#E5E7EB; --m-fill:#ECEEF1; --m-coral:#F06556; --m-red:#B8321F; --m-st:env(safe-area-inset-top); --m-sb:env(safe-area-inset-bottom); }
+        html.m-on, .m-on body { margin:0; height:var(--h,100%); overflow:hidden; background:#F2F3F5; }
+        .m-on body { font-size:17px; line-height:1.35; color:var(--m-ink); -webkit-text-size-adjust:100%; }
+        .m-on #app { height:var(--h,100dvh); display:flex; flex-direction:column; -webkit-tap-highlight-color:transparent; }
+        .m-on #app *, .m-on .m-sheet * { box-sizing:border-box; min-width:0; }
+        .m-on #app button { touch-action:manipulation; }
+        .m-on #app button:active, .m-on #app a:active { opacity:.6; }
+        .m-on svg.mi { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; display:block; }
+        .m-top { flex:none; background:var(--m-dark); color:#fff; padding-top:var(--m-st); }
+        .m-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:48px; padding:0 8px; }
+        .m-nav > b { font-size:17px; font-weight:600; white-space:nowrap; }
+        .m-nav button { min-width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-size:17px; color:#fff; }
+        .m-nav > button:first-child { justify-self:start; justify-content:flex-start; padding-right:8px; }
+        .m-nav > :last-child { justify-self:end; display:flex; }
+        .m-nav .m-save { background:var(--m-coral); color:var(--m-ink); font-weight:600; border-radius:19px; height:38px; padding:0 18px; margin-right:6px; }
+        .m-nav .m-save:disabled { opacity:.5; }
+        .m-nav .m-txt { padding:0 10px; }
+        .m-head { display:flex; align-items:center; gap:10px; padding:10px 16px 16px 20px; }
+        .m-head h1 { flex:1; margin:0; font-size:32px; line-height:1.1; font-weight:700; letter-spacing:-.02em; }
+        .m-head button { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:#2B3342; color:#fff; }
+        .m-head .m-plus { background:var(--m-coral); color:var(--m-ink); }
+        .m-hero { padding:2px 20px 20px; }
+        .m-hero h1 { margin:0; font-size:28px; line-height:1.14; font-weight:700; letter-spacing:-.02em; text-wrap:balance; }
+        .m-hero p { margin:5px 0 0; color:#B9BFC8; font-size:16px; }
+        .m-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
+        .m-tag { font-size:14px; font-weight:600; line-height:1; padding:7px 11px; border-radius:14px; background:#2B3342; color:#E5E7EB; }
+        .m-tag.ordered { background:#4A3A1C; color:#FCD34D; } .m-tag.completed { background:#1D4239; color:#7FE5BD; } .m-tag.retro { background:#38345C; color:#CFC5FF; }
+
+        .m-main { flex:1; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:16px 16px 28px; scrollbar-width:none; }
+        .m-main::-webkit-scrollbar { display:none; }
+        .m-main.m-full { padding:0; overflow:hidden; }
+        @keyframes mPush { from { transform:translateX(36%); opacity:0; } }
+        @keyframes mPop { from { transform:translateX(-24%); opacity:0; } }
+        @keyframes mUp { from { transform:translateY(100%); } }
+        .m-main.push > * { animation:mPush .26s cubic-bezier(.2,.8,.2,1); } .m-main.pop > * { animation:mPop .26s cubic-bezier(.2,.8,.2,1); }
+        @media (prefers-reduced-motion:reduce) { .m-main > *, .m-sheet > div { animation:none !important; } }
+
+        .m-seg { display:flex; background:#E3E6EA; border-radius:12px; padding:3px; margin-bottom:16px; }
+        .m-seg button { flex:1 1 auto; height:42px; border-radius:10px; font-size:15px; color:#4B5563; white-space:nowrap; padding:0 4px; }
+        .m-seg button[aria-pressed=true] { background:#fff; color:var(--m-ink); font-weight:600; box-shadow:0 1px 2px rgba(15,23,42,.12); }
+        .m-seg i { font-style:normal; font-weight:400; margin-left:5px; color:var(--m-mut); font-variant-numeric:tabular-nums; }
+
+        .m-card { background:#fff; border-radius:16px; margin:0 0 14px; overflow:hidden; }
+        .m-order { display:block; width:100%; text-align:left; padding:16px; }
+        .m-order h2 { margin:0; font-size:20px; line-height:1.2; font-weight:650; letter-spacing:-.01em; }
+        .m-order p { margin:3px 0 0; font-size:16px; color:var(--m-mut); }
+        .m-when { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-top:1px solid var(--m-line); margin-top:14px; padding-top:13px; }
+        .m-when small, .m-row small { display:block; font-size:14px; color:var(--m-mut); }
+        .m-when b { display:block; font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.01em; margin-top:1px; }
+        .m-when span { display:block; font-size:16px; margin-top:1px; }
+        .m-when .soon b, .m-when .soon span { color:#8A4B08; } .m-when .late b, .m-when .late span { color:var(--m-red); }
+        .m-card:not(.m-order) > .m-when { border:0; margin:0; padding:15px 16px; }
+        .m-row { display:flex; align-items:center; gap:12px; width:100%; min-height:60px; padding:9px 16px; text-align:left; font-size:17px; }
+        .m-row + .m-row, .m-when + .m-row { border-top:1px solid var(--m-line); }
+        .m-row > span { flex:1; overflow-wrap:anywhere; }
+        .m-row strong { font-weight:600; display:block; }
+        .m-row > svg.mi { width:20px; height:20px; color:#9AA0AA; }
+        .m-row > a, .m-row > button { width:44px; height:44px; display:grid; place-items:center; color:var(--m-red); }
+        .m-h { margin:22px 4px 8px; font-size:19px; font-weight:700; letter-spacing:-.01em; }
+        .m-acts { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; margin-bottom:14px; }
+        .m-acts a { background:#fff; border-radius:14px; height:70px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; font-size:14px; font-weight:500; color:var(--m-ink); text-decoration:none; }
+        .m-acts svg.mi { color:var(--m-red); }
+        .m-notes { padding:14px 16px; white-space:pre-wrap; overflow-wrap:anywhere; -webkit-user-select:text; user-select:text; }
+        .m-big { display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; border-radius:15px; background:var(--m-coral); color:var(--m-ink); font-weight:600; font-size:18px; margin-bottom:10px; }
+        .m-big.alt { background:#fff; } .m-big.red { background:#fff; color:var(--m-red); }
+        .m-empty { text-align:center; color:var(--m-mut); padding:72px 20px; font-size:18px; }
+
+        .m-tabs { flex:none; display:grid; grid-template-columns:repeat(4,1fr); background:#fff; border-top:1px solid #D9DCE1; padding-bottom:max(0px,calc(var(--m-sb) - 14px)); }
+        .m-tabs button { height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:12px; font-weight:500; color:#6B7280; position:relative; }
+        .m-tabs svg.mi { width:26px; height:26px; }
+        .m-tabs [aria-current] { color:var(--m-red); font-weight:600; }
+        .m-tabs i { position:absolute; top:2px; left:calc(50% + 6px); min-width:20px; height:20px; border-radius:10px; padding:0 5px; background:var(--m-coral); color:var(--m-ink); font:700 12px/20px -apple-system,sans-serif; }
+
+        .m-sheet { position:fixed; inset:0; z-index:3000; background:rgba(0,0,0,.47); display:flex; flex-direction:column; justify-content:flex-end; }
+        .m-sheet > div { background:#F2F3F5; border-radius:22px 22px 0 0; padding:20px 16px calc(10px + var(--m-sb)); animation:mUp .28s cubic-bezier(.2,.8,.2,1); }
+        #m-toast { position:fixed; left:50%; bottom:calc(76px + var(--m-sb)); transform:translateX(-50%); background:rgba(0,0,0,.87); color:#fff; padding:11px 18px; border-radius:22px; z-index:4000; font-size:15px; max-width:86%; width:max-content; text-align:center; }
+
+        /* The same form fields as the desktop, sized for a thumb. 17px text keeps iPhone from zooming in. */
+        .m-form .form-grid, .m-form .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; grid-auto-flow:dense; }
+        .m-form .form-grid > div, .m-form .grid > div { grid-column:span 2; }
+        .m-form .form-grid > .m-half { grid-column:span 1; }
+        .m-form .form-grid > div:empty { display:none; }
+        .m-form label:first-child { display:block; margin:0 0 6px 2px; font-size:15px; font-weight:600; letter-spacing:0; text-transform:none; color:#374151; }
+        .m-form input:not([type=checkbox]):not([type=file]), .m-form select, .m-form textarea { display:block; width:100%; height:50px; margin:0; padding:0 14px; font-size:17px; font-family:inherit; color:var(--m-ink); border:1px solid #D5D9DF; border-radius:12px; background-color:#fff; -webkit-appearance:none; appearance:none; text-align:left; }
+        .m-form textarea { height:auto; min-height:104px; padding:12px 14px; }
+        .m-form select { padding-right:36px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1.500 4L6 8.500 10.500 4' fill='none' stroke='%235F6673' stroke-width='1.800'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; }
+        .m-form input::-webkit-date-and-time-value { text-align:left; }
+        .m-form label.fi, .m-form div.fi { min-height:50px; margin:0; border-radius:12px; font-size:17px; font-weight:400; display:flex; align-items:center; }
+        .m-form label.fi span { font-size:17px; color:var(--m-ink); } .m-form label.fi input { width:22px; height:22px; }
+
+        .m-main .p-6 { padding:14px; } .m-main .map-header { flex-direction:column; align-items:stretch; gap:10px; }
+        .m-main .map-toggle-btn { flex:1; display:flex; justify-content:center; }
+        .m-main [onclick^="toggleMapFullscreen"] { display:none; }
+        .m-main .leaflet-container { font-size:15px; }
+        .m-on .modal-panel button { min-height:44px; font-size:16px !important; } .m-on .modal-panel input { font-size:17px !important; min-height:46px; }
     </style>
 </head>
 <body class="bg-gray-50">
@@ -514,6 +606,12 @@
         const sep = SIGNING_ADMIN_URL.includes('?') ? '&' : '?';
         return 'x-safari-' + SIGNING_ADMIN_URL + sep + params.toString();
     }
+    // Retrospective only when the value date is earlier than the inspection
+    // (or, with no inspection date, earlier than the day the order was entered)
+    function isRetrospective(o) {
+        const ref = o.startDate || (o.created || '').slice(0, 10);
+        return !!(o.effectiveDate && ref && o.effectiveDate < ref);
+    }
     function isPrivateOrder(o) {
         return (o.client || '').trim().toLowerCase() === 'private';
     }
@@ -639,7 +737,7 @@
     // reload + re-auth, since loadOrdersFromOneDrive() was previously only called at startup.
     let lastVisibilitySync = 0;
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && msalAccount) {
+        if (document.visibilityState === 'visible' && msalAccount && !formOpen()) {
             const now = Date.now();
             if (now - lastVisibilitySync < 5000) return; // debounce rapid tab switches
             lastVisibilitySync = now;
@@ -796,7 +894,7 @@
     }
 
     const initialAccounts = msalInstance.getAllAccounts();
-    if (initialAccounts.length === 0) { load(); fixOrderNumberSequence(); if (data.orders.length > 0) render(); }
+    if (initialAccounts.length === 0) { load(); fixOrderNumberSequence(); } // drawn by the render() at the end of this script
     else console.log('OneDrive account detected, loading from OneDrive');
     // Load consultations on startup so the pending badge shows without opening the tab first
     if (SUPABASE_READY()) fetchConsultations();
@@ -877,7 +975,7 @@
         data.prefillOrder = {
             client: 'Private',
             poc: cons.name || '',
-            phone: cons.phone || '',
+            phone: formatUSPhone(cons.phone),
             email: cons.email || '',
             addr: cons.address || '',
             desc: [cons.appraisal_type ? 'Appraisal type: ' + cons.appraisal_type : '', cons.notes || ''].filter(Boolean).join('\n')
@@ -928,10 +1026,13 @@
         const pendingCons = data.consultations.filter(c=>c.status==='pending').length;
         const filteredCons = data.consultations.filter(c => c.status === data.consFilter);
 
-        document.getElementById('app').innerHTML = `
+        document.documentElement.classList.toggle('m-on', isMobile());
+        if (isMobile()) renderMobile({ filtered, ordered, completed, cancelled, filteredCons, pendingCons,
+            metrics: () => renderMetricsView(ordered, completed, thisMonthOrders, thisMonthRevenue, thisYearRevenue, avgFee, totalRevenue) });
+        else document.getElementById('app').innerHTML = `
         <div style="background-color:#111827;">
             <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-                <!-- Desktop header (md and up): unchanged -->
+                <!-- The phone has its own layout: see renderMobile() -->
                 <div class="hidden md:flex items-center gap-8">
                     <img src="metrowide-logo.png" alt="Metrowide" class="h-8">
                     <div class="flex items-center gap-2">
@@ -961,34 +1062,6 @@
                         ? `<button onclick="data.showNewCons=true; render();" class="px-4 py-2 rounded-lg accent-btn font-semibold text-sm flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>New Consultation</button>`
                         : `<button onclick="data.showNew=true; render();" class="px-4 py-2 rounded-lg accent-btn font-semibold text-sm flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>New Order</button>`
                     }
-                </div>
-                <!-- Mobile header (below md): Orders/Consultations + collapsed More menu -->
-                <div class="md:hidden flex items-center justify-between w-full">
-                    <div class="flex items-center gap-1">
-                        ${['Orders','Consultations'].map(tab => {
-                            const icons = {
-                                Orders: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
-                                Consultations: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>'
-                            };
-                            const onclick = tab === 'Consultations'
-                                ? `data.tab='Consultations'; if(!data.consLoaded) fetchConsultations(); else render();`
-                                : `data.tab='Orders'; render();`;
-                            const badge = tab === 'Consultations' && pendingCons > 0
-                                ? `<span class="ml-1 inline-flex items-center justify-center text-xs font-bold rounded-full text-white" style="background-color:#FF3B30;min-width:18px;height:18px;padding:0 5px;line-height:1;">${pendingCons}</span>` : '';
-                            return `<button onclick="${onclick}" class="px-3 py-2 rounded-lg text-sm hdr-tab ${data.tab===tab?'hdr-tab-active font-semibold':'font-medium'}">
-                                <span class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">${icons[tab]}</svg>${tab}${badge}</span>
-                            </button>`;
-                        }).join('')}
-                    </div>
-                    <div class="dropdown-container relative flex-shrink-0">
-                        <button onclick="toggleDropdown('mobile-more',event)" class="p-2 rounded-lg hdr-icon-btn"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-                        <div id="dropdown-mobile-more" class="dropdown-menu">
-                            <div class="dropdown-item" onclick="data.tab='Map'; render(); setTimeout(initializeMap,100);">Map</div>
-                            <div class="dropdown-item" onclick="data.tab='Metrics'; render(); setTimeout(initializeMap,100);">Metrics</div>
-                            <div class="dropdown-item" onclick="${data.tab==='Consultations'?`data.showNewCons=true; render();`:`data.showNew=true; render();`}">${data.tab==='Consultations'?'New Consultation':'New Order'}</div>
-                            ${msalAccount?`<div class="dropdown-item" onclick="refreshOrders()" style="color:#059669;">↻ Sync Now</div>`:`<div class="dropdown-item" onclick="signIn()">Connect OneDrive</div>`}
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -1133,16 +1206,8 @@
         </div>`;
     }
 
-    function renderNewConsultationModal() {
-        return `
-        <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 modal-overlay" onclick="if(event.target===this)discardNewCons();">
-            <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation();">
-                <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-2xl">
-                    <h2 class="text-xl font-semibold text-gray-900">New Consultation</h2>
-                    <button onclick="data.showNewCons=false;render();" class="p-2 hover:bg-gray-100 rounded-lg"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
-                </div>
-                <div class="p-6 space-y-4">
-                    <div class="grid grid-cols-2 gap-4">
+    function newConsFields() {
+        return `<div class="grid grid-cols-2 gap-4">
                         <div class="col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Name *</label><input type="text" id="cons-name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></div>
                         <div><label class="block text-sm font-medium text-gray-700 mb-1">Phone</label><input type="tel" id="cons-phone" oninput="this.value=formatPhone(this.value);" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></div>
                         <div><label class="block text-sm font-medium text-gray-700 mb-1">Email</label><input type="email" id="cons-email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></div>
@@ -1155,7 +1220,18 @@
                         </div>
                         <div><label class="block text-sm font-medium text-gray-700 mb-1">Consultation Date</label><input type="datetime-local" id="cons-date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></div>
                         <div class="col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Notes</label><textarea id="cons-notes" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea></div>
-                    </div>
+                    </div>`;
+    }
+    function renderNewConsultationModal() {
+        return `
+        <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 modal-overlay" onclick="if(event.target===this)discardNewCons();">
+            <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation();">
+                <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-2xl">
+                    <h2 class="text-xl font-semibold text-gray-900">New Consultation</h2>
+                    <button onclick="data.showNewCons=false;render();" class="p-2 hover:bg-gray-100 rounded-lg"><svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                </div>
+                <div class="p-6 space-y-4">
+                    ${newConsFields()}
                     <div class="flex justify-end gap-3 pt-2 border-t border-gray-200">
                         <button onclick="data.showNewCons=false;render();" class="px-5 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium">Cancel</button>
                         <button onclick="createConsultation()" class="px-5 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium">Save Consultation</button>
@@ -1261,9 +1337,7 @@
                                 </div>
                             </div>`;
                     const dropdownHTML = makeDropdownHTML('-d');
-                    const dropdownHTMLMobile = makeDropdownHTML('-m');
                     return `<div class="order-card list-row bg-white px-4 border border-gray-200 ${borderClass} relative cursor-pointer" onclick="if(!event.target.closest('.dropdown-container')){data.selected=${JSON.stringify(o).replace(/"/g,'&quot;')};data.edit=false;render();}">
-                        <!-- Desktop row (md and up) -->
                         <div class="hidden md:grid row-grid text-sm">
                             <div class="min-w-0 py-3"><div class="font-semibold text-gray-900 truncate" style="font-size:14.5px;letter-spacing:-0.01em;">${o.addr.replace(', USA','').replace(' USA','')}${o.city?`<span style="font-weight:450;color:#9CA3AF;">, ${o.city}</span>`:''}</div></div>
                             <div class="text-gray-600 truncate" style="font-size:13.5px;">${o.client||'—'}</div>
@@ -1273,24 +1347,6 @@
                             <div>${o.dueDate?`<span class="date-chip ${isOverdue?'date-chip-late':(dueSoon?'date-chip-warn':'')}">${formatDate(o.dueDate)}</span>`:'<span class="text-gray-300">—</span>'}</div>
                             <div>${o.fha?`<span class="text-xs font-semibold px-1.5 py-0.5 rounded" style="background:#EFF6FF;color:#1D4ED8;">FHA</span>`:''}</div>
                             ${dropdownHTML}
-                        </div>
-                        <!-- Mobile card (below md) -->
-                        <div class="md:hidden py-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <div class="font-semibold text-gray-900 leading-snug truncate">${o.addr.replace(', USA','').replace(' USA','')}</div>
-                                    ${o.city?`<div class="text-sm text-gray-500 leading-snug truncate">${o.city}${o.state?`, ${o.state}`:''}</div>`:''}
-                                </div>
-                                ${dropdownHTMLMobile}
-                            </div>
-                            <div class="flex items-center gap-1.5 mt-1 text-xs text-gray-500">
-                                ${o.client?`<span class="truncate">${o.client}</span>`:''}
-                                ${o.fha?`<span class="ml-auto flex-shrink-0 text-xs font-semibold px-1.5 py-0.5 bg-blue-100 text-blue-800 rounded">FHA</span>`:''}
-                            </div>
-                            <div class="flex items-center gap-3 mt-1.5 text-sm text-gray-700">
-                                ${o.startDate?`<span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${formatDate(o.startDate)}${o.startTime?', '+formatTime12(o.startTime):''}</span>`:''}
-                                ${o.dueDate?`<span class="inline-flex items-center gap-1 ${isOverdue?'overdue-text':''}"><svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>${formatDate(o.dueDate)}</span>`:''}
-                            </div>
                         </div>
                     </div>`;
                 }).join('')}
@@ -1313,7 +1369,7 @@
     function renderMetricsView(ordered, completed, thisMonthOrders, thisMonthRevenue, thisYearRevenue, avgFee, totalRevenue) {
         const completedWithLoc = data.orders.filter(o=>o.status==='Completed'&&o.lat&&o.lng).length;
         return `<div class="space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div class="bg-white rounded-xl p-6 border border-gray-200"><div class="flex items-center justify-between mb-2"><span class="text-sm font-medium text-gray-500">Active Orders</span><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div class="text-3xl font-semibold text-gray-900">${ordered}</div></div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200"><div class="flex items-center justify-between mb-2"><span class="text-sm font-medium text-gray-500">This Month</span><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div><div class="text-3xl font-semibold text-gray-900">${thisMonthOrders.filter(o=>o.status==='Completed').length}</div><div class="text-xs text-gray-500 mt-1">$${thisMonthRevenue.toLocaleString()} revenue</div></div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200"><div class="flex items-center justify-between mb-2"><span class="text-sm font-medium text-gray-500">Total Completed</span><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div class="text-3xl font-semibold text-gray-900">${completed}</div><div class="text-xs text-gray-500 mt-1">$${thisYearRevenue.toLocaleString()} this year</div></div>
@@ -1432,7 +1488,7 @@
                         <div class="flex items-center gap-2 mb-2">
                             ${o.num?`<span class="mono copy-dark inline-flex items-center gap-1.5" data-copy="${String(o.num).replace(/"/g,'&quot;')}" onclick="copyField(this)" title="Click to copy" style="font-size:12px;letter-spacing:0.06em;color:#9CA3AF;padding:2px 6px;margin-left:-6px;">${o.num}<span data-glyph style="font-size:11px;opacity:0.55;">⧉</span></span>`:''}
                             <span class="inline-flex items-center gap-1.5" style="font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;background:${statusTint};color:${statusText};padding:4px 9px;border-radius:999px;"><span style="width:6px;height:6px;border-radius:50%;background:${statusDot};"></span>${o.status}</span>
-                            ${o.effectiveDate?`<span style="font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;background:rgba(167,139,250,0.18);color:#C4B5FD;padding:4px 9px;border-radius:999px;">Retrospective</span>`:''}
+                            ${isRetrospective(o)?`<span style="font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;background:rgba(167,139,250,0.18);color:#C4B5FD;padding:4px 9px;border-radius:999px;">Retrospective</span>`:''}
                         </div>
                         <h2 class="copy-dark inline-flex items-baseline gap-2" data-copy="${copyAddr.replace(/"/g,'&quot;')}" onclick="copyField(this)" title="Click to copy" style="margin:0 0 0 -8px;padding:2px 8px;font-size:23px;line-height:1.2;font-weight:650;letter-spacing:-0.02em;color:#fff;">${street}<span data-glyph style="font-size:14px;color:#9CA3AF;">⧉</span></h2>
                         ${locality?`<p style="margin:4px 0 0;font-size:14px;color:#9CA3AF;">${locality}</p>`:''}
@@ -1449,11 +1505,10 @@
         </div>`;
     }
 
-    function renderEditForm(o) {
+    function editOrderFields(o) {
         const editClients = [...new Set([...data.orders.map(x=>x.client).filter(Boolean), 'Private', o.client].filter(Boolean))].sort();
         const reasons = [...new Set([...ORDER_REASONS, o.reason].filter(Boolean))];
-        return `<div>
-            <div class="form-grid">
+        return `<div class="form-grid">
                 <div class="col-span-2"><label class="fl">Address <span style="color:#F06556;">*</span></label><input type="text" id="edit-addr" value="${o.addr.replace(', USA','').replace(' USA','')}" placeholder="Start typing address…" class="fi"></div>
                 <div><label class="fl">Fee</label><input type="text" inputmode="decimal" id="edit-fee" value="${parseFee(o.fee)}" placeholder="0.00" class="fi mono"></div>
 
@@ -1471,9 +1526,9 @@
                 <div><label class="fl">Email</label><input type="email" id="edit-email" value="${o.email||''}" class="fi"></div>
                 <div><label class="fl">Loan #</label><input type="text" id="edit-loan" value="${o.loan||''}" class="fi mono"></div>
 
-                <div><label class="fl">Inspection Date</label><input type="date" id="edit-startDate" value="${o.startDate||''}" class="fi"></div>
-                <div><label class="fl">Inspection Time</label><input type="time" id="edit-startTime" value="${o.startTime||''}" class="fi"></div>
-                <div><label class="fl">Due Date</label><input type="date" id="edit-dueDate" value="${o.dueDate||''}" class="fi"></div>
+                <div class="m-half"><label class="fl">Inspection Date</label><input type="date" id="edit-startDate" value="${o.startDate||''}" class="fi"></div>
+                <div class="m-half"><label class="fl">Inspection Time</label><input type="time" id="edit-startTime" value="${o.startTime||''}" class="fi"></div>
+                <div class="m-half"><label class="fl">Due Date</label><input type="date" id="edit-dueDate" value="${o.dueDate||''}" class="fi"></div>
 
                 <div><label class="fl">Reason</label>
                     <select id="edit-reason" class="fi">
@@ -1481,7 +1536,7 @@
                         ${reasons.map(r=>`<option value="${r}" ${r===o.reason?'selected':''}>${r}</option>`).join('')}
                     </select>
                 </div>
-                <div><label class="fl">Effective Date</label><input type="date" id="edit-effectiveDate" value="${o.effectiveDate||''}" class="fi"></div>
+                <div class="m-half"><label class="fl">Effective Date</label><input type="date" id="edit-effectiveDate" value="${o.effectiveDate||''}" class="fi"></div>
                 <div><label class="fl">Status</label>
                     <select id="edit-status" class="fi">${['Ordered','Completed','Cancelled'].map(st=>`<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}</select>
                 </div>
@@ -1490,7 +1545,11 @@
                 <div><label class="fl">FHA</label>
                     <label class="fi flex items-center gap-2 cursor-pointer" style="background:#FBFBFC;"><input type="checkbox" id="edit-fha" ${o.fha?'checked':''} class="w-4 h-4 rounded border-gray-300" style="accent-color:#111827;"><span class="text-sm text-gray-600">FHA appraisal</span></label>
                 </div>
-            </div>
+            </div>`;
+    }
+    function renderEditForm(o) {
+        return `<div>
+            ${editOrderFields(o)}
             <div class="-mx-6 -mb-6 mt-4 px-6 py-3.5 flex items-center justify-between gap-3 border-t border-gray-200 rounded-b-2xl" style="background:#FBFBFC;">
                 <button onclick="deleteOrder('${o.id}')" class="px-3 py-2.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium text-sm">Delete Order</button>
                 <div class="flex gap-3">
@@ -1556,21 +1615,10 @@
     // ============================================================
     // NEW ORDER MODAL
     // ============================================================
-    function renderNewOrderModal() {
+    function newOrderFields() {
         const clients = [...new Set([...data.orders.map(o=>o.client).filter(Boolean), 'Private'])].sort();
         const prefillClient = (data.prefillOrder && data.prefillOrder.client) || '';
-        return `
-        <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 modal-overlay" onclick="if(event.target===this)discardNewOrder();">
-            <div class="bg-white rounded-2xl w-full max-w-4xl" onclick="event.stopPropagation();" style="max-height:92vh;display:flex;flex-direction:column;">
-                <div class="modal-hdr px-6 py-4 flex items-start justify-between gap-4 rounded-t-2xl flex-shrink-0">
-                    <div>
-                        <h2 style="margin:0;font-size:20px;font-weight:650;letter-spacing:-0.02em;color:#fff;">New Order</h2>
-                        ${data.convertingConsId ? '<p style="margin:3px 0 0;font-size:12.5px;color:#9CA3AF;">Pre-filled from consultation — review and complete</p>' : ''}
-                    </div>
-                    <button onclick="data.showNew=false;data.prefillOrder=null;data.convertingConsId=null;render();" class="p-2 rounded-lg hdr-icon-btn flex-shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
-                </div>
-                <div class="px-6 py-5" style="overflow-y:auto;">
-                    <div class="form-grid">
+        return `<div class="form-grid">
                         <div class="col-span-2"><label class="fl">Address <span style="color:#F06556;">*</span></label><input type="text" id="new-addr" placeholder="Start typing address…" class="fi"></div>
                         <div><label class="fl">Fee</label><input type="text" inputmode="decimal" id="new-fee" placeholder="0.00" class="fi mono"></div>
 
@@ -1593,7 +1641,7 @@
                                 <input type="date" id="new-startDate" class="fi"><input type="time" id="new-startTime" class="fi">
                             </div>
                         </div>
-                        <div><label class="fl">Due Date</label><input type="date" id="new-dueDate" class="fi"></div>
+                        <div class="m-half"><label class="fl">Due Date</label><input type="date" id="new-dueDate" class="fi"></div>
                         <div><label class="fl">FHA</label>
                             <label class="fi flex items-center gap-2 cursor-pointer" style="background:#FBFBFC;"><input type="checkbox" id="new-fha" class="w-4 h-4 rounded border-gray-300" style="accent-color:#111827;"><span class="text-sm text-gray-600">FHA appraisal</span></label>
                         </div>
@@ -1604,12 +1652,26 @@
                                 ${ORDER_REASONS.map(r=>`<option value="${r}">${r}</option>`).join('')}
                             </select>
                         </div>
-                        <div><label class="fl">Effective Date</label><input type="date" id="new-effectiveDate" class="fi"></div>
+                        <div class="m-half"><label class="fl">Effective Date</label><input type="date" id="new-effectiveDate" class="fi"></div>
                         <div></div>
 
                         <div class="col-span-2"><label class="fl">Notes</label><textarea id="new-desc" rows="2" class="fi" style="resize:vertical;"></textarea></div>
                         ${msalAccount?`<div><label class="fl">Files</label><div onclick="document.getElementById('new-file-upload').click()" class="fi flex items-center justify-center gap-2 cursor-pointer" style="border-style:dashed;color:#9CA3AF;background:#FBFBFC;"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0-12l-4 4m4-4l4 4M4 20h16"/></svg><span class="text-sm">Upload files</span></div><input type="file" id="new-file-upload" multiple onchange="handleNewFileSelect(event)" class="hidden"><div id="new-files-list" class="mt-1.5 text-xs text-gray-500"></div></div>`:''}
+                    </div>`;
+    }
+    function renderNewOrderModal() {
+        return `
+        <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 modal-overlay" onclick="if(event.target===this)discardNewOrder();">
+            <div class="bg-white rounded-2xl w-full max-w-4xl" onclick="event.stopPropagation();" style="max-height:92vh;display:flex;flex-direction:column;">
+                <div class="modal-hdr px-6 py-4 flex items-start justify-between gap-4 rounded-t-2xl flex-shrink-0">
+                    <div>
+                        <h2 style="margin:0;font-size:20px;font-weight:650;letter-spacing:-0.02em;color:#fff;">New Order</h2>
+                        ${data.convertingConsId ? '<p style="margin:3px 0 0;font-size:12.5px;color:#9CA3AF;">Pre-filled from consultation — review and complete</p>' : ''}
                     </div>
+                    <button onclick="data.showNew=false;data.prefillOrder=null;data.convertingConsId=null;render();" class="p-2 rounded-lg hdr-icon-btn flex-shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                </div>
+                <div class="px-6 py-5" style="overflow-y:auto;">
+                    ${newOrderFields()}
                 </div>
                 <div class="px-6 py-4 flex items-center justify-end gap-3 border-t border-gray-200 rounded-b-2xl flex-shrink-0" style="background:#FBFBFC;">
                     <button onclick="data.showNew=false;data.prefillOrder=null;data.convertingConsId=null;render();" class="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-white font-medium text-sm">Cancel</button>
@@ -1638,7 +1700,7 @@
         order.addr = location.addr || addr; order.city = location.city || order.city || ''; order.state = location.state || order.state || ''; order.zip = location.zip || order.zip || '';
         order.fee = document.getElementById('edit-fee').value; order.client = document.getElementById('edit-client').value; order.borrower = document.getElementById('edit-borrower').value; order.poc = document.getElementById('edit-poc').value; order.phone = document.getElementById('edit-phone').value; order.email = document.getElementById('edit-email').value; order.loan = document.getElementById('edit-loan').value; order.fha = document.getElementById('edit-fha').checked; order.status = document.getElementById('edit-status').value; order.dueDate = document.getElementById('edit-dueDate').value; order.startDate = document.getElementById('edit-startDate').value; order.startTime = document.getElementById('edit-startTime').value; order.effectiveDate = document.getElementById('edit-effectiveDate').value; order.reason = document.getElementById('edit-reason').value; order.desc = document.getElementById('edit-desc').value;
         if (order.status==='Completed'&&!order.completedDate) order.completedDate=new Date().toISOString();
-        const finish = () => { save(); data.selected=null; data.edit=false; window.editOrderLocation=null; render(); };
+        const finish = () => { save(); data.selected=isMobile()?order:null; data.edit=false; window.editOrderLocation=null; render(); };
         if (location.lat&&location.lng) { order.lat=location.lat; order.lng=location.lng; finish(); }
         else { const gc=new google.maps.Geocoder(); gc.geocode({address:`${order.addr},${order.city},${order.state} ${order.zip}`},(results,status)=>{ if(status==='OK'&&results[0]){order.lat=results[0].geometry.location.lat();order.lng=results[0].geometry.location.lng();} finish(); }); }
     }
@@ -1708,6 +1770,186 @@
         if (!await showConfirm('Delete this file?', { confirmText: 'Delete', danger: true })) return;
         try { await deleteFromOneDrive(fileId); const o=data.orders.find(o=>o.id===orderId); if(o&&o.att){o.att=o.att.filter(f=>f.id!==fileId);save();if(data.selected&&data.selected.id===orderId)data.selected=o;render();} } catch(e) { await showAlert('Failed to delete: '+e.message, 'error'); }
     }
+
+    // ============================================================
+    // PHONE LAYOUT  (below 768px; the desktop never runs any of this)
+    // One screen at a time: a tab, then an order or consultation, then a form.
+    // Which screen shows comes from the same data.* flags the desktop modals use.
+    // ============================================================
+    const M_IC = {
+        Orders:'<path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h6"/>',
+        Consultations:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/>',
+        Map:'<path d="M12 21c4-4.500 6.500-7.700 6.500-11a6.500 6.500 0 0 0-13 0c0 3.300 2.500 6.500 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
+        Metrics:'<path d="M5 20v-6M12 20V5M19 20v-9"/>',
+        back:'<path d="M15 5l-7 7 7 7"/>', chev:'<path d="M9 5l7 7-7 7"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+        more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>',
+        edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
+        sync:'<path d="M20 11a8 8 0 0 0-14.500-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 4L20 15M20 20v-5h-5"/>',
+        car:'<path d="M12 3l9 9-9 9-9-9zM9 14v-2.500h5M12 9l2.500 2.500L12 14"/>',
+        phone:'<path d="M6 3h3l1.700 4.500L8.500 9a12 12 0 0 0 6.500 6.500l1.500-2.200L21 15v3a3 3 0 0 1-3.200 3A16 16 0 0 1 3 6.200 3 3 0 0 1 6 3z"/>',
+        text:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/>', mail:'<path d="M3.500 6h17v12.500h-17zM4 7l8 6 8-6"/>',
+        copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/>',
+        eye:'<path d="M2.500 12C4 8 7.700 5.500 12 5.500S20 8 21.500 12c-1.500 4-5.200 6.500-9.500 6.500S4 16 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+        down:'<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4 20h16"/>'
+    };
+    const mIc = k => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${M_IC[k]}</svg>`;
+    const mEsc = s => _esc(s == null ? '' : s).replace(/"/g,'&quot;');
+    const isMobile = () => matchMedia('(max-width:767px)').matches;
+    const formOpen = () => data.showNew || data.showNewCons || !!(data.selected && data.edit);
+    let mLast = { key:'', depth:0 }, mScroll = {}, mDirty = false, mToastT;
+
+    const mStreet = o => (o.addr||'').replace(', USA','').replace(' USA','');
+    const mFee = o => o.fee ? (String(o.fee).startsWith('$') ? o.fee : '$'+o.fee) : '';
+    // Today, Tomorrow, Yesterday, or the weekday when it's within the week
+    function mDay(dateStr) {
+        const d = parseLocalDate(dateStr); if (!d) return '';
+        const n = Math.round((d - new Date(new Date().toDateString())) / 86400000);
+        if (n===0) return 'Today'; if (n===1) return 'Tomorrow'; if (n===-1) return 'Yesterday';
+        return Math.abs(n) < 7 ? d.toLocaleDateString('en-US', { weekday:'long' }) : '';
+    }
+    function mWhen(o) {
+        const n = o.dueDate ? Math.round((parseLocalDate(o.dueDate) - new Date(new Date().toDateString())) / 86400000) : null;
+        const open = o.status==='Ordered', cls = !open||n===null ? '' : n<=0 ? 'late' : n<=3 ? 'soon' : '';
+        const insp = [mDay(o.startDate), o.startTime?formatTime12(o.startTime):''].filter(Boolean).join(', ');
+        return `<div class="m-when"><div><small>Inspection</small><b>${o.startDate?formatDate(o.startDate):'Not set'}</b>${insp?`<span>${insp}</span>`:''}</div><div class="${cls}"><small>Due</small><b>${o.dueDate?formatDate(o.dueDate):'Not set'}</b>${n!==null&&(open&&n<0||mDay(o.dueDate))?`<span>${open&&n<0?'Overdue':mDay(o.dueDate)}</span>`:''}</div></div>`;
+    }
+    function mConsDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        return d.toLocaleDateString('en-US', { month:'2-digit', day:'2-digit', year:'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' }).replace(/\s?([AP])M/, (_, x) => x.toLowerCase()+'m');
+    }
+
+    // ---- actions
+    function mToast(msg) {
+        let t = document.getElementById('m-toast');
+        if (!t) { t = document.createElement('div'); t.id = 'm-toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+        t.textContent = msg; t.hidden = false; clearTimeout(mToastT); mToastT = setTimeout(() => t.hidden = true, 1800);
+    }
+    function mCopy(el) { navigator.clipboard?.writeText(el.dataset.copy).then(() => mToast('Copied'), () => mToast("Couldn't copy")); }
+    function mTab(t) {
+        data.tab = t; data.selected = null; data.selectedCons = null;
+        if (t==='Consultations' && !data.consLoaded) fetchConsultations();
+        render();
+    }
+    function mOpen(id) { data.selected = data.orders.find(o => String(o.id)===String(id)); data.edit = false; render(); }
+    function mOpenCons(id) { data.selectedCons = data.consultations.find(c => String(c.id)===String(id)); render(); }
+    function mBack() { data.selected = null; data.selectedCons = null; render(); }
+    async function mCancel() {
+        if (mDirty && !await showConfirm('Discard your changes?', { confirmText:'Discard', cancelText:'Keep editing' })) return;
+        data.edit = false; data.showNew = false; data.showNewCons = false; data.prefillOrder = null; data.convertingConsId = null;
+        window.newOrderLocation = null; window.editOrderLocation = null; render();
+    }
+    // One tap, one save: the address lookup can take a moment on a weak signal
+    async function mSave(btn, fn) { btn.disabled = true; await fn(); setTimeout(() => { btn.disabled = false; }, 4000); }
+    async function mSync() { mToast('Syncing'); await refreshOrders(); if (SUPABASE_READY()) await fetchConsultations(); mToast('Up to date'); }
+    function mCloseSheet() { document.querySelector('.m-sheet')?.remove(); }
+    function mMore() {
+        const o = data.selected, c = data.selectedCons, b = (label, js, cls) => `<button class="m-big ${cls||'alt'}" onclick="mCloseSheet();${js}">${label}</button>`;
+        const el = document.createElement('div'); el.className = 'm-sheet';
+        el.onclick = e => { if (e.target===el) mCloseSheet(); };
+        el.innerHTML = `<div role="dialog" aria-modal="true" aria-label="More">${o
+            ? (o.status!=='Completed'?b('Mark completed',`updateStatus('${o.id}','Completed')`):'') + (o.status!=='Ordered'?b('Mark ordered',`updateStatus('${o.id}','Ordered')`):'') + (o.status!=='Cancelled'?b('Mark cancelled',`updateStatus('${o.id}','Cancelled')`):'') + b('Delete order',`confirmDelete('${o.id}')`,'red')
+            : (c.status==='pending'?b('Mark completed, no order',`markConsCompleted('${c.id}')`):'') + b('Delete consultation',`confirmDeleteCons('${c.id}')`,'red')}
+            ${b('Close','')}</div>`;
+        document.body.appendChild(el);
+    }
+
+    // ---- pieces
+    const mRow = (label, val) => val ? `<button class="m-row" data-copy="${mEsc(val)}" onclick="mCopy(this)"><span><small>${label}</small>${mEsc(val).replace('@','<wbr>@')}</span>${mIc('copy')}</button>` : '';
+    const mCard = (title, rows) => rows ? `<h2 class="m-h">${title}</h2><div class="m-card">${rows}</div>` : '';
+    const mSeg = (items, cur, js) => `<div class="m-seg">${items.map(([k,l,n]) => `<button aria-pressed="${k===cur}" onclick="${js(k)}">${l}<i>${n}</i></button>`).join('')}</div>`;
+    function mActions(addr, phone, email) {
+        const tel = String(phone||'').replace(/[^\d+]/g,'');
+        const a = [addr&&['Directions','car','https://maps.apple.com/?daddr='+encodeURIComponent(addr)], tel&&['Call','phone','tel:'+tel], tel&&['Text','text','sms:'+tel], email&&['Email','mail','mailto:'+email]].filter(Boolean);
+        return a.length ? `<div class="m-acts">${a.map(([l,i,h]) => `<a href="${mEsc(h)}">${mIc(i)}${l}</a>`).join('')}</div>` : '';
+    }
+
+    // ---- screens: each returns [top bar, body]
+    const mNav = (back, title, right) => `<div class="m-nav"><button onclick="mBack()">${mIc('back')}${back}</button><b>${title}</b><span>${right}</span></div>`;
+    const mFormNav = (title, save) => `<div class="m-nav"><button class="m-txt" onclick="mCancel()">Cancel</button><b>${title}</b><span><button class="m-save" onclick="mSave(this,()=>${save})">Save</button></span></div>`;
+    const mMoreBtn = `<button onclick="mMore()" aria-label="More">${mIc('more')}</button>`;
+
+    function mOrderList(filtered, ordered, completed, cancelled) {
+        const seg = mSeg([['Ordered','Ordered',ordered],['Completed','Completed',completed],['Cancelled','Cancelled',cancelled]], data.filter, k => `data.filter='${k}';render();`);
+        const sub = o => [o.city, o.client].filter(Boolean).map(mEsc).join(' · ');
+        const extra = o => [isRetrospective(o)?'Retrospective':'', o.fha?'FHA':''].filter(Boolean).map(x => ' · '+x).join('');
+        const list = !filtered.length ? `<div class="m-empty">${!data.orders.length&&initialAccounts.length?'Loading':`No ${data.filter.toLowerCase()} orders`}</div>`
+            : data.filter==='Ordered'
+            ? filtered.map(o => `<button class="m-card m-order" onclick="mOpen('${o.id}')"><h2>${mEsc(abbrevStreet(mStreet(o)))}</h2><p>${sub(o)}${extra(o)}</p>${mWhen(o)}</button>`).join('')
+            : `<div class="m-card">${filtered.map(o => `<button class="m-row" onclick="mOpen('${o.id}')"><span><strong>${mEsc(abbrevStreet(mStreet(o)))}</strong><small>${sub(o)}${o.startDate?' · '+formatDate(o.startDate):''}</small></span>${mIc('chev')}</button>`).join('')}</div>`;
+        return (msalAccount||initialAccounts.length?'':`<button class="m-big" style="margin-bottom:16px" onclick="signIn()">Connect OneDrive</button>`) + seg + list;
+    }
+    function mConsList(list) {
+        const n = s => data.consultations.filter(c => c.status===s).length;
+        return mSeg([['pending','Pending',n('pending')],['completed','Completed',n('completed')],['converted','Converted',n('converted')]], data.consFilter, k => `data.consFilter='${k}';render();`)
+            + (!list.length ? `<div class="m-empty">${data.consLoaded?`No ${data.consFilter} consultations`:'Loading'}</div>`
+            : `<div class="m-card">${list.map(c => `<button class="m-row" onclick="mOpenCons('${c.id}')"><span><strong>${mEsc(c.name||'No name')}</strong><small>${[c.appraisal_type, mConsDate(c.consultation_date)].filter(Boolean).map(mEsc).join(' · ')}</small>${c.address?`<small>${mEsc(c.address.replace(', USA',''))}</small>`:''}</span>${mIc('chev')}</button>`).join('')}</div>`);
+    }
+    function mOrder(o) {
+        const st = abbrevStreet(mStreet(o)), loc = `${o.city||''}${o.state?`, ${o.state}`:''}${o.zip?` ${o.zip}`:''}`.replace(/^, /,'');
+        const top = mNav('Orders', '', `<button onclick="data.edit=true;render();" aria-label="Edit order">${mIc('edit')}</button>${mMoreBtn}`)
+            + `<div class="m-hero"><h1 data-copy="${mEsc(st)}" onclick="mCopy(this)">${mEsc(st)}</h1>${loc?`<p>${mEsc(loc)}</p>`:''}<div class="m-tags"><span class="m-tag ${o.status.toLowerCase()}">${o.status}</span>${isRetrospective(o)?'<span class="m-tag retro">Retrospective</span>':''}${o.fha?'<span class="m-tag">FHA</span>':''}</div></div>`;
+        const files = (o.att||[]).map(f => `<div class="m-row"><span>${mEsc(f.name)}</span>${f.webUrl?`<a href="x-safari-${mEsc(f.webUrl)}" onclick="return openCalendarInSafari(this.href,event)" aria-label="View">${mIc('eye')}</a>`:''}<button onclick="downloadFromOneDrive('${f.id}','${mEsc((f.name||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'"))}')" aria-label="Download">${mIc('down')}</button></div>`).join('');
+        return [top, mActions(mStreet(o)+(loc?', '+loc:''), o.phone, o.email)
+            + `<div class="m-card">${mWhen(o)}${o.effectiveDate?`<div class="m-row"><span><small>Effective date</small>${formatDate(o.effectiveDate)}</span></div>`:''}</div>`
+            + mCard('Contact', mRow('Name',o.poc)+mRow('Phone',formatUSPhone(o.phone))+mRow('Email',o.email))
+            + mCard('Order', mRow('Fee',mFee(o))+mRow('Client',o.client)+mRow('Reason',o.reason)+mRow('Borrower',o.borrower)+mRow('Loan number',o.loan)+mRow('Order number',o.num))
+            + mCard('Notes', o.desc?`<div class="m-notes">${mEsc(o.desc)}</div>`:'')
+            + mCard('Files', files)];
+    }
+    function mCons(c) {
+        const addr = (c.address||'').replace(', USA','');
+        return [mNav('Consultations', '', mMoreBtn)
+            + `<div class="m-hero"><h1>${mEsc(c.name||'No name')}</h1>${c.consultation_date?`<p>${mConsDate(c.consultation_date)}</p>`:''}<div class="m-tags"><span class="m-tag ${c.status==='pending'?'ordered':'completed'}">${c.status[0].toUpperCase()+c.status.slice(1)}</span>${c.appraisal_type?`<span class="m-tag">${mEsc(c.appraisal_type)}</span>`:''}</div></div>`,
+            mActions(addr, c.phone, c.email) + (c.status!=='converted'?`<button class="m-big" onclick="convertToOrder(data.selectedCons)">Convert to order</button>`:'')
+            + mCard('Contact', mRow('Phone',formatUSPhone(c.phone))+mRow('Email',c.email)+mRow('Property',addr))
+            + mCard('Notes', c.notes?`<div class="m-notes">${mEsc(c.notes)}</div>`:'')];
+    }
+
+    function renderMobile(v) {
+        // Work from the live order, not the copy taken when it was opened
+        if (data.selected) data.selected = data.orders.find(o => String(o.id)===String(data.selected.id)) || data.selected;
+        const o = data.selected, c = data.selectedCons;
+        let key, depth = 0, top, body, full = false;
+        if (data.showNew) { key='new'; depth=2; top=mFormNav('New order','createOrder()'); body=`<div class="m-form">${newOrderFields()}</div>`; }
+        else if (data.showNewCons) { key='newcons'; depth=2; top=mFormNav('New consultation','createConsultation()'); body=`<div class="m-form">${newConsFields()}</div>`; }
+        else if (o && data.edit) { key='edit'+o.id; depth=2; top=mFormNav('Edit order',`saveEdit('${o.id}')`); body=`<div class="m-form">${editOrderFields(o)}</div>`; }
+        else if (o) { key='order'+o.id; depth=1; [top,body]=mOrder(o); }
+        else if (c) { key='cons'+c.id; depth=1; [top,body]=mCons(c); }
+        else {
+            const t = data.tab; key='tab'+t+(t==='Orders'?data.filter:t==='Consultations'?data.consFilter:'');
+            top = `<div class="m-head"><h1>${t}</h1>${msalAccount?`<button onclick="mSync()" aria-label="Sync now">${mIc('sync')}</button>`:''}${t==='Orders'||t==='Consultations'?`<button class="m-plus" onclick="data.${t==='Orders'?'showNew':'showNewCons'}=true;render();" aria-label="${t==='Orders'?'New order':'New consultation'}">${mIc('plus')}</button>`:''}</div>`;
+            if (t==='Orders') body = mOrderList(v.filtered, v.ordered, v.completed, v.cancelled);
+            else if (t==='Consultations') body = mConsList(v.filteredCons);
+            else if (t==='Map') { full = true; body = '<div id="map" style="height:100%;border-radius:0;"></div>'; }
+            else body = v.metrics();
+        }
+        const old = document.getElementById('m-main');
+        if (old) mScroll[mLast.key] = old.scrollTop;
+        const same = key===mLast.key, move = same||!old||depth===mLast.depth ? '' : depth>mLast.depth ? 'push' : 'pop';
+        document.getElementById('app').innerHTML = `<header class="m-top">${top}</header><main id="m-main" class="m-main ${full?'m-full':''} ${move}">${body}</main>`
+            + (depth===2 ? '' : `<nav class="m-tabs" aria-label="Tabs">${['Orders','Consultations','Map','Metrics'].map(t => `<button onclick="mTab('${t}')"${data.tab===t?' aria-current="true"':''}>${mIc(t)}${t}${t==='Consultations'&&v.pendingCons?`<i>${v.pendingCons}</i>`:''}</button>`).join('')}</nav>`);
+        if (same || move==='pop') document.getElementById('m-main').scrollTop = mScroll[key] || 0;
+        if (!same) mDirty = false;
+        mLast = { key, depth };
+        if (depth===0 && (data.tab==='Map' || data.tab==='Metrics')) setTimeout(initializeMap, 100);
+    }
+    document.addEventListener('input', e => { if (e.target.closest('.m-form')) mDirty = true; });
+    // iPhone leaves the page shifted after the keyboard closes
+    document.addEventListener('focusout', () => { if (isMobile()) setTimeout(() => { if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) scrollTo(0,0); }, 60); });
+    // Installed on the Home Screen there's no browser back, so swipe in from the left edge
+    const M_APP = 'standalone' in navigator && (navigator.standalone || matchMedia('(display-mode: standalone)').matches);
+    let mX = null, mY = 0;
+    document.addEventListener('touchstart', e => { const t = e.touches[0]; mX = M_APP && mLast.depth===1 && t.clientX<26 && !document.querySelector('.m-sheet') ? t.clientX : null; mY = t.clientY; }, { passive:true });
+    document.addEventListener('touchend', e => { if (mX===null) return; const t = e.changedTouches[0]; if (t.clientX-mX>70 && Math.abs(t.clientY-mY)<60) mBack(); mX = null; }, { passive:true });
+    // The installed app gets told a height that's short by the status bar (same fix as Gable Field)
+    function mFit() {
+        const R = document.documentElement.style;
+        M_APP && innerWidth<560 && matchMedia('(orientation: portrait)').matches ? R.setProperty('--h', Math.max(screen.height,screen.width)+'px') : R.removeProperty('--h');
+    }
+    ['pageshow','resize'].forEach(x => addEventListener(x, mFit)); addEventListener('orientationchange', () => setTimeout(mFit, 250)); mFit();
+    // Crossing the phone/desktop width redraws, unless a form is open and would lose what's typed
+    matchMedia('(max-width:767px)').addEventListener('change', () => { if (!formOpen()) render(); });
 
     localStorage.removeItem('googleAccessToken');
     localStorage.removeItem('googleTokenExpiry');
