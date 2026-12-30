@@ -1942,10 +1942,12 @@
     let mX = null, mY = 0;
     document.addEventListener('touchstart', e => { const t = e.touches[0]; mX = M_APP && mLast.depth===1 && t.clientX<26 && !document.querySelector('.m-sheet') ? t.clientX : null; mY = t.clientY; }, { passive:true });
     document.addEventListener('touchend', e => { if (mX===null) return; const t = e.changedTouches[0]; if (t.clientX-mX>70 && Math.abs(t.clientY-mY)<60) mBack(); mX = null; }, { passive:true });
-    // The installed app gets told a height that's short by the status bar (same fix as Gable Field)
+    // Installed on iPhone, the app either runs up behind the clock (safe-area top is the bar's height, and
+    // iPhone lays the page out short by that much) or starts below it (safe-area top is 0 and the height is right).
+    // Adding the safe area back is correct in both, and it never goes past the real screen.
     function mFit() {
         const R = document.documentElement.style;
-        M_APP && innerWidth<560 && matchMedia('(orientation: portrait)').matches ? R.setProperty('--h', Math.max(screen.height,screen.width)+'px') : R.removeProperty('--h');
+        M_APP && innerWidth<560 && matchMedia('(orientation: portrait)').matches ? R.setProperty('--h', `min(100dvh + env(safe-area-inset-top), ${Math.max(screen.height,screen.width)}px)`) : R.removeProperty('--h');
     }
     ['pageshow','resize'].forEach(x => addEventListener(x, mFit)); addEventListener('orientationchange', () => setTimeout(mFit, 250)); mFit();
     // Crossing the phone/desktop width redraws, unless a form is open and would lose what's typed
